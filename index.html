@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#eaf4ff">
+  <meta name="description" content="Debt-Free Mission — dashboard misi pembayaran cicilan dengan tema fancy comic winter.">
+  <title>Debt-Free Mission — Winter Edition</title>
+  <link rel="manifest" href="manifest.json">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="snow-layer" aria-hidden="true" id="snowLayer"></div>
+  <div class="page-shell">
+    <header class="topbar">
+      <a class="brand" href="#top" aria-label="Debt-Free Mission beranda">
+        <span class="brand-mark">❄</span>
+        <span><b>DEBT-FREE</b><small>MISSION CONTROL</small></span>
+      </a>
+      <div class="top-actions">
+        <span class="season-tag"><span class="live-dot"></span> WINTER ARC · 2027</span>
+        <button class="icon-button" id="openSettings" title="Pengaturan" aria-label="Pengaturan">⚙</button>
+      </div>
+    </header>
+
+    <main id="top">
+      <section class="hero comic-panel">
+        <div class="hero-copy">
+          <div class="eyebrow"><span>ISSUE 001</span><i></i><span>THE WAY OUT</span></div>
+          <p class="hero-kicker">ONE PAYMENT AT A TIME.</p>
+          <h1>THE<br><em>DEBT-FREE</em><br>WINTER.</h1>
+          <p class="hero-desc">Enam bulan. Satu misi. Kendalikan pengeluaran, selesaikan cicilan, dan ambil kembali kendali keuanganmu.</p>
+          <div class="hero-stamp"><span>MISSION</span><b>ACCEPTED</b><small>JAN — JUN 2027</small></div>
+        </div>
+        <div class="hero-art" aria-hidden="true">
+          <div class="sunburst"></div>
+          <div class="ice-moon">✦</div>
+          <div class="mountain mountain-back"></div>
+          <div class="mountain mountain-front"></div>
+          <div class="comic-star star-one">✳</div>
+          <div class="comic-star star-two">✦</div>
+          <div class="hero-snowman"><span class="scarf"></span><span class="nose"></span><span class="eye eye-a"></span><span class="eye eye-b"></span></div>
+          <div class="art-caption">NO MORE<br>NEW DEBT!</div>
+          <div class="art-number">#01</div>
+        </div>
+        <div class="panel-label">A NEW CHAPTER STARTS NOW</div>
+      </section>
+
+      <section class="mission-strip" aria-label="Ringkasan misi">
+        <div><span class="strip-label">TOTAL KEWAJIBAN</span><strong id="totalDebt">Rp10.682.909</strong></div>
+        <div><span class="strip-label">CICILAN SELESAI</span><strong id="paidCount">0 / 48</strong></div>
+        <div><span class="strip-label">TARGET AKHIR</span><strong>JUN 2027</strong></div>
+        <div class="strip-burst">STAY<br>FOCUSED!</div>
+      </section>
+
+      <section class="dashboard-grid">
+        <article class="comic-card progress-card">
+          <div class="card-heading"><span class="chapter">01 / STATUS</span><span class="mini-ice">✧</span></div>
+          <div class="progress-top"><div><p class="muted-label">OVERALL PROGRESS</p><strong class="big-number" id="progressPercent">0%</strong></div><div class="progress-icon">❄</div></div>
+          <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+          <div class="progress-foot"><span id="paidAmount">Rp0 dibayar</span><span id="remainingAmount">Rp10.682.909 tersisa</span></div>
+          <p class="card-note">Setiap cicilan yang kamu tandai lunas akan memperbarui progres misi.</p>
+        </article>
+
+        <article class="comic-card today-card">
+          <div class="card-heading"><span class="chapter">02 / TODAY'S QUEST</span><span class="quest-badge">DAILY</span></div>
+          <p class="today-date" id="todayDate">—</p>
+          <h2 id="todayTitle">Jaga ritme. Jangan boros.</h2>
+          <p class="today-copy" id="todayCopy">Kumpulkan tabungan harian dan cek pembayaran terdekat.</p>
+          <div class="daily-save-row"><div><span class="muted-label">SETORAN HARIAN</span><b id="dailyTargetLabel">Rp35.000</b></div><button class="action-button" id="recordSaving">+ CATAT SETORAN</button></div>
+          <div class="daily-status" id="savingStatus">Belum ada setoran tercatat hari ini.</div><div class="saving-total" id="savingTotal">Akumulasi setoran: Rp0</div>
+        </article>
+
+        <article class="comic-card next-card">
+          <div class="card-heading"><span class="chapter">03 / NEXT BATTLE</span><span class="alert-mark">!</span></div>
+          <p class="muted-label">PEMBAYARAN TERDEKAT</p>
+          <div id="nextPayment" class="next-payment"><strong>—</strong><span>—</span></div>
+          <div class="next-bottom"><span id="nextCountdown">—</span><span class="due-chip">CHECK THE DATE</span></div>
+        </article>
+      </section>
+
+      <section class="section-block" id="schedule">
+        <div class="section-title-row">
+          <div><span class="section-kicker">THE ROADMAP</span><h2>MISSION <em>SCHEDULE</em></h2><p>Semua pembayaran disusun berdasarkan tanggal jatuh tempo.</p></div>
+          <div class="comic-seal">PAY<br>ON TIME</div>
+        </div>
+        <div class="month-tabs" id="monthTabs" role="tablist" aria-label="Pilih bulan"></div>
+        <div class="month-summary comic-panel-small" id="monthSummary"></div>
+        <div class="payment-list" id="paymentList"></div>
+      </section>
+
+      <section class="section-block two-column" id="money-plan">
+        <article class="comic-card plan-card">
+          <div class="card-heading"><span class="chapter">04 / MONEY MAP</span><span class="mini-ice">✧</span></div>
+          <h2>Monthly <em>Allocation</em></h2>
+          <p class="section-intro">Pembagian dasar setiap bulan. Dana Rp35.000/hari adalah tambahan di luar gaji.</p>
+          <div class="allocation-line"><div><span>Gaji bulanan</span><b id="salaryText">Rp2.000.000</b></div><div class="allocation-bar salary-bar"><i style="width:100%"></i></div></div>
+          <div class="allocation-line"><div><span>Kebutuhan hidup</span><b id="expenseText">Rp300.000</b></div><div class="allocation-bar"><i class="expense-fill" id="expenseBar"></i></div></div>
+          <div class="allocation-line"><div><span>Dana gaji untuk utang</span><b id="salaryDebtText">Rp1.700.000</b></div><div class="allocation-bar"><i class="debt-fill" id="salaryDebtBar"></i></div></div>
+          <div class="daily-rule"><span class="rule-icon">❄</span><div><b id="dailyRuleText">Rp35.000 / hari</b><small>Catat setiap setoran agar progres tabungan terpantau.</small></div></div>
+        </article>
+        <article class="comic-card forecast-card">
+          <div class="card-heading"><span class="chapter">05 / FINISH LINE</span><span class="mini-ice">✧</span></div>
+          <h2>Projected <em>Balance</em></h2>
+          <p class="section-intro">Proyeksi saldo bergulir jika target setoran harian tercapai penuh.</p>
+          <div id="forecastList" class="forecast-list"></div>
+          <p class="tiny-warning">Proyeksi bukan saldo rekening aktual. Sesuaikan dengan setoran dan pengeluaran yang benar-benar terjadi.</p>
+        </article>
+      </section>
+
+      <section class="section-block" id="habits">
+        <div class="section-title-row compact-title">
+          <div><span class="section-kicker">DAILY DISCIPLINE</span><h2>THE NO-SPEND <em>CODE</em></h2><p>Checklist sederhana untuk menjaga misi tetap di jalur.</p></div>
+          <div class="comic-seal seal-small">FOCUS<br>MODE</div>
+        </div>
+        <div class="habit-grid" id="habitGrid">
+          <label class="habit-item"><input type="checkbox" data-habit="save"><span class="check-art">✓</span><span><b>Setor Rp35.000</b><small>Tambahkan uang ke dana cicilan.</small></span></label>
+          <label class="habit-item"><input type="checkbox" data-habit="track"><span class="check-art">✓</span><span><b>Catat pengeluaran</b><small>Jangan biarkan uang keluar tanpa catatan.</small></span></label>
+          <label class="habit-item"><input type="checkbox" data-habit="avoid"><span class="check-art">✓</span><span><b>Hindari belanja impulsif</b><small>Tunda pembelian yang tidak penting.</small></span></label>
+          <label class="habit-item"><input type="checkbox" data-habit="check"><span class="check-art">✓</span><span><b>Cek jatuh tempo</b><small>Pastikan dana pembayaran tersedia.</small></span></label>
+        </div>
+      </section>
+
+      <section class="section-block notification-section" id="notifications">
+        <div class="notification-panel comic-panel-small">
+          <div class="notification-art" aria-hidden="true">🔔<span>!</span></div>
+          <div class="notification-copy"><span class="section-kicker">A MESSAGE FROM FUTURE YOU</span><h2>DON'T BREAK<br><em>THE STREAK.</em></h2><p>Aktifkan pengingat harian agar kamu ingat untuk menabung dan tidak boros.</p><div class="notification-controls"><label for="reminderTime">Waktu pengingat</label><input type="time" id="reminderTime" value="20:00"><button class="action-button" id="enableNotifications">AKTIFKAN NOTIFIKASI</button></div><p class="notification-state" id="notificationState">Notifikasi belum diaktifkan.</p></div>
+        </div>
+        <p class="tiny-warning notification-limit">Catatan: pengingat otomatis berjalan saat website terbuka. Browser dapat menangguhkan tab di latar belakang. Notifikasi yang tetap terkirim saat browser ditutup memerlukan layanan push dan server tambahan.</p>
+      </section>
+
+      <footer class="footer">
+        <div class="footer-mark">❄</div>
+        <b>END THE CYCLE. START THE STORY.</b>
+        <span>DEBT-FREE MISSION CONTROL · WINTER ARC 2027</span>
+        <button id="resetData" class="reset-button">RESET DATA WEBSITE</button>
+      </footer>
+    </main>
+  </div>
+
+  <dialog id="settingsDialog" class="settings-dialog">
+    <form method="dialog" class="dialog-head"><div><span class="section-kicker">MISSION SETTINGS</span><h2>Atur <em>targetmu</em></h2></div><button class="close-button" aria-label="Tutup">×</button></form>
+    <div class="settings-fields">
+      <label>Gaji bulanan (Rp)<input type="number" id="salaryInput" min="0" step="1000"></label>
+      <label>Kebutuhan hidup bulanan (Rp)<input type="number" id="expenseInput" min="0" step="1000"></label>
+      <label>Target tabungan harian (Rp)<input type="number" id="dailyInput" min="0" step="1000"></label>
+      <label>Waktu pengingat harian<input type="time" id="reminderInput" value="20:00"></label>
+    </div>
+    <p class="tiny-warning">Pengaturan hanya disimpan di browser/perangkat ini.</p>
+    <div class="dialog-actions"><button type="button" class="action-button" id="saveSettings">SIMPAN PENGATURAN</button><button type="button" class="ghost-button" id="cancelSettings">BATAL</button></div>
+  </dialog>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="app.js"></script>
+</body>
+</html>
